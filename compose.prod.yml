@@ -1,0 +1,69 @@
+services:
+  auth:
+    build:
+      context: .
+      dockerfile: services/auth/Dockerfile
+      target: production
+    environment:
+      PORT: "3001"
+      DATABASE_URL: mysql://user:userpass@mariadb:3306/todos
+      JWT_SECRET: ${JWT_SECRET}
+      NODE_ENV: production
+    command: npm run start
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    networks:
+      - services_network
+    labels:
+      traefik.http.routers.auth.rule: Host(`localhost`) && PathPrefix(`/api/auth`)
+      traefik.http.routers.auth.middlewares: auth-strip
+      traefik.http.middlewares.auth-strip.stripPrefix.prefixes: /api/auth
+      traefik.http.services.auth.loadbalancer.server.port: 3001
+      
+  cron:
+    build:
+      context: .
+      dockerfile: services/cron/Dockerfile
+      target: production
+    environment:
+      PORT: "3002"
+      DATABASE_URL: mysql://user:userpass@mariadb:3306/todos
+      JWT_SECRET: ${JWT_SECRET}
+      NODE_ENV: production
+    command: npm run start
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    networks:
+      - services_network
+    labels:
+      traefik.http.routers.cron.rule: Host(`localhost`) && PathPrefix(`/api/cron`)
+      traefik.http.routers.cron.middlewares: cron-strip
+      traefik.http.middlewares.cron-strip.stripPrefix.prefixes: /api/cron
+      traefik.http.services.cron.loadbalancer.server.port: 3002
+
+  web:
+    build:
+      context: .
+      dockerfile: services/web/Dockerfile
+      target: production
+    command: npm run start
+    environment:
+      PORT: "3000"
+      AUTH_API_URL: http://localhost:3001
+      NODE_ENV: production
+    depends_on:
+      auth:
+        condition: service_healthy
+    volumes:
+      - ./services/web:/app/services/web
+      - ./shared:/app/shared
+      - /app/services/web/node_modules
+    networks:
+      - services_network
+    labels:
+      traefik.http.routers.web.rule: Host(`localhost`) && PathPrefix(`/`)
+      traefik.http.routers.web.middlewares: web-strip
+      traefik.http.middlewares.web-strip.stripPrefix.prefixes: /
+      traefik.http.services.web.loadbalancer.server.port: 3000

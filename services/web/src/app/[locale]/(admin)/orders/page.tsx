@@ -1,0 +1,34 @@
+import Link from "next/link";
+
+import { ContentLayoutTwo } from "@/components/admin-panel/content-layout-two";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator
+} from "@/components/ui/breadcrumb";
+import { getI18n } from "@/locales/server";
+
+export default async function DashboardPage() {
+  const t = await getI18n()
+
+  return (
+    <ContentLayoutTwo  title={t('app.orders')} className="bg-[url(/bg-1.png)] bg-no-repeat bg-center bg-cover">
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <Link href="/">{t('app.home')}</Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>{t('app.orders')}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    </ContentLayoutTwo  >
+  );
+}

@@ -1,0 +1,15 @@
+node_modules/
+services/**/node_modules/
+services/**/dist/
+services/**/build/
+services/**/coverage/
+services/**/dist-ssr/
+services/**/dist-ssr/
+services/**/.next/
+shared/node_modules/
+shared/dist/
+shared/build/
+shared/coverage/
+shared/dist-ssr/
+shared/dist-ssr/
+shared/.next/

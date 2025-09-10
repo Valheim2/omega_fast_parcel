@@ -1,0 +1,25 @@
+{
+  "name": "@micro/shared",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && npm run copy:templates",
+    "copy:templates": "cpx \"src/templates/**/*\" dist/templates"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "typeorm": "^0.3.20",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.5",
+    "cpx": "^1.5.0",
+    "@types/express": "^4.17.21",
+    "typescript": "^5.5.4"
+  }
+}
+
